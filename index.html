@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- SEO Meta Tags -->
+<meta name="description" content="CS2 IEM Cologne Major 2026 对阵预测与赛程分析。Swiss赛制、淘汰赛、实时对阵图。CS2顶级电竞赛事完整追踪。">
+<meta name="keywords" content="CS2,Counter-Strike 2,IEM Cologne,Major 2026,电竞,对阵预测,Swiss赛制,淘汰赛,CS2赛事">
+<meta name="author" content="CS2 Esports Hub">
+<meta name="robots" content="index, follow">
+<meta name="language" content="zh-CN">
+<link rel="canonical" href="https://yangb5328-web.github.io/cs2-cologne-major-2026/">
+<meta property="og:title" content="IEM Cologne Major 2026 对阵预测 | CS2 电竞赛事追踪">
+<meta property="og:description" content="🎯 CS2 IEM Cologne Major 2026 Swiss赛制对阵预测、淘汰赛分析。顶级队伍完整追踪。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yangb5328-web.github.io/cs2-cologne-major-2026/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IEM Cologne Major 2026 对阵预测">
+<meta name="twitter:description" content="CS2 顶级赛事 Swiss + 淘汰赛完整追踪">
+<title>IEM Cologne Major 2026 · 对阵预测 | CS2电竞赛事追踪</title>
+<style>
+:root{--bg:#080c12;--bg2:#0f1520;--bg3:#161e2a;--bd:#263040;--tx:#e0e6ef;--dm:#6b7d94;--gl:#c8a84e;--gr:#2ecc71;--rd:#e74c3c;--bl:#4d97e0;--og:#f0a040}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.5;background-image:radial-gradient(ellipse at 50% 0%,rgba(200,168,78,.04) 0%,transparent 55%)}
+.wrap{max-width:1300px;margin:0 auto;padding:0 20px}
+
+.header{text-align:center;padding:40px 0 0}
+.header .badge{display:inline-block;padding:4px 14px;border:1px solid rgba(200,168,78,.3);border-radius:20px;font-size:.72rem;color:var(--gl);letter-spacing:.12em;margin-bottom:10px}
+.header h1{font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+.header .sub{color:var(--dm);font-size:.84rem;margin-top:4px}
+.header .bar{width:60px;height:2px;margin:16px auto 0;background:linear-gradient(90deg,var(--gl),var(--bl));border-radius:2px}
+
+.ctrl{display:flex;justify-content:center;gap:12px;margin:28px 0 20px;flex-wrap:wrap}
+.ctrl button{padding:8px 20px;border-radius:8px;border:1px solid var(--bd);background:var(--bg2);color:var(--tx);cursor:pointer;font-size:.82rem;font-family:inherit;transition:all .2s}
+.ctrl button:hover{background:var(--bg3);border-color:var(--dm)}
+.ctrl button.accent{background:rgba(200,168,78,.12);border-color:rgba(200,168,78,.3);color:var(--gl)}
+
+.sec{margin:32px 0}
+.sec-title{font-size:1.2rem;font-weight:700;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px}
+.sec-title .dot{width:8px;height:8px;border-radius:2px}
+.dot.sw{background:var(--bl)} .dot.po{background:var(--gl)}
+
+/* ===== Swiss Round Panel ===== */
+.round-panel{margin-bottom:24px}
+.round-label{font-size:.8rem;color:var(--dm);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+.round-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:8px}
+
+/* ===== Match Card ===== */
+.match-card{display:flex;align-items:stretch;background:var(--bg2);border:1px solid var(--bd);border-radius:10px;overflow:hidden;min-height:64px}
+.match-card.done{opacity:.85}
+.match-card.pending{border-style:dashed;border-color:rgba(255,255,255,.06)}
+.match-card .pool-tag{writing-mode:vertical-lr;text-orientation:mixed;padding:6px 8px;font-size:.62rem;font-weight:700;letter-spacing:.05em;text-align:center;display:flex;align-items:center;justify-content:center;min-width:28px;flex-shrink:0;background:rgba(255,255,255,.02)}
+.pool-tag.win{color:var(--gr)} .pool-tag.mid{color:var(--og)} .pool-tag.low{color:var(--rd)}
+
+/* ===== Team Slot ===== */
+.team-slot{flex:1;display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;transition:all .2s;position:relative;min-width:0}
+.team-slot:hover:not(.locked){background:rgba(255,255,255,.03)}
+.team-slot.winner{background:rgba(46,204,113,.08)}
+.team-slot.loser{opacity:.4}
+.team-slot .logo{width:40px;height:40px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.team-slot .info{min-width:0}
+.team-slot .tname{font-weight:700;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team-slot .trank{font-size:.68rem;color:var(--dm)}
+.team-slot .pick-indicator{position:absolute;top:6px;right:8px;font-size:.65rem;font-weight:700;color:var(--gr);display:none}
+.team-slot.winner .pick-indicator{display:block}
+.team-slot .vs-divider{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--dm);font-size:.7rem;font-weight:700;pointer-events:none}
+.match-card .vs-line{display:flex;align-items:center;justify-content:center;padding:8px 4px;color:var(--dm);font-size:.72rem;font-weight:700;flex-shrink:0}
+
+.match-card .score{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;min-width:36px;flex-shrink:0;padding:8px 6px;background:rgba(255,255,255,.02)}
+.score.win{color:var(--gr)} .score.loss{color:var(--rd)} .score.pred{color:var(--og)}
+
+.match-card .reset-btn{display:flex;align-items:center;justify-content:center;padding:8px 10px;cursor:pointer;color:var(--dm);font-size:.75rem;flex-shrink:0;transition:color .2s}
+.match-card .reset-btn:hover{color:var(--rd)}
+
+/* ===== Record Summary ===== */
+.records{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.rec-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:6px;font-size:.78rem;font-weight:600;border:1px solid var(--bd)}
+.rec-chip .rc{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.rc.gr{background:var(--gr)} .rc.og{background:var(--og)} .rc.rd{background:var(--rd)}
+
+/* ===== Playoff Bracket ===== */
+.bracket-wrap{overflow-x:auto;padding:10px 0}
+.bracket{display:flex;align-items:stretch;min-width:700px;gap:0}
+.bracket-col{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:180px}
+.br-match{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.br-match .br-slot{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:all .2s}
+.br-match .br-slot:hover:not(.locked){background:rgba(255,255,255,.03)}
+.br-match .br-slot.winner{background:rgba(46,204,113,.1)}
+.br-match .br-slot.loser{opacity:.35}
+.br-match .br-logo{width:36px;height:36px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.br-match .br-info{min-width:0}
+.br-match .br-name{font-weight:700;font-size:.82rem}
+.br-match .br-seed{font-size:.65rem;color:var(--dm)}
+.br-match .br-divider{text-align:center;color:var(--dm);font-size:.62rem;padding:2px;border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+.br-match .br-pred{text-align:center;font-size:.62rem;color:var(--gl);padding:4px;display:none}
+.br-match.decided .br-pred{display:block}
+.br-label{text-align:center;font-size:.68rem;color:var(--dm);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.br-final .br-match{border-color:rgba(200,168,78,.3);background:rgba(200,168,78,.03)}
+.bracket-divider{display:flex;align-items:center;justify-content:center;min-width:36px;font-size:1.2rem;color:var(--dm)}
+
+/* ===== Modal ===== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--bd);border-radius:16px;max-width:520px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-hd{display:flex;align-items:center;gap:14px;padding:22px 22px 14px;border-bottom:1px solid var(--bd)}
+.modal-hd .mlogo{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;font-weight:800;color:#fff}
+.modal-hd h3{font-size:1.1rem}
+.modal-hd .msub{color:var(--dm);font-size:.76rem}
+.modal-close{margin-left:auto;align-self:flex-start;width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:transparent;color:var(--dm);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.modal-close:hover{color:var(--tx);background:rgba(255,255,255,.06)}
+.modal-body{padding:0}
+.player-row{display:flex;align-items:center;gap:10px;padding:10px 22px;border-bottom:1px solid rgba(255,255,255,.03)}
+.player-row:last-child{border-bottom:none}
+.player-pos{font-size:.68rem;color:var(--dm);text-transform:uppercase;letter-spacing:.04em;width:80px;flex-shrink:0}
+.player-nick{font-weight:700;font-size:.85rem;flex:1}
+.player-name{font-size:.75rem;color:var(--dm)}
+.player-flag{font-size:.9rem;width:22px;text-align:center}
+.coach-row{padding:12px 22px 16px;color:var(--dm);font-size:.78rem;border-top:1px solid var(--bd);margin-top:4px}
+
+/* ===== Footer ===== */
+.footer{text-align:center;padding:32px 0 24px;color:var(--dm);font-size:.68rem}
+
+/* ===== Responsive ===== */
+@media(max-width:700px){
+  .header h1{font-size:1.3rem}
+  .round-grid{grid-template-columns:1fr}
+  .match-card{flex-wrap:wrap}
+  .bracket{flex-direction:column;min-width:auto}
+  .bracket-divider{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="header">
+  <div class="badge">INTEL EXTREME MASTERS</div>
+  <h1>🏆 Cologne Major 2026 · 对阵预测</h1>
+  <p class="sub">Stage 3 Swiss + Playoffs · 点击战队选择获胜方 · 自动生成后续对阵</p>
+  <div class="bar"></div>
+</header>
+
+<div class="ctrl">
+  <button onclick="resetAll()">🔄 清空所有预测</button>
+  <button class="accent" onclick="autoFillActual()">📋 填入已确认赛果 (Day 1-2)</button>
+</div>
+
+<section class="sec">
+  <div class="sec-title"><span class="dot sw"></span>第三阶段 · 瑞士轮 — 点击选择获胜方</div>
+  <div class="records" id="recordSummary"></div>
+  <div id="swissContainer"></div>
+</section>
+
+<section class="sec" id="playoffSection" style="display:none">
+  <div class="sec-title"><span class="dot po"></span>淘汰赛 · 单败淘汰 (BO3/BO5) — 点击选择获胜方</div>
+  <div class="bracket-wrap"><div class="bracket" id="playoffContainer"></div></div>
+</section>
+
+<footer class="footer">
+  <p>数据参考：HLTV.org · majors.im · Liquipedia · ESL | 瑞士轮晋级规则：3胜晋级 / 3败淘汰</p>
+  <p style="margin-top:2px">点击战队名称查看阵容详情 · 点击战队卡片选择获胜方</p>
+</footer>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOv">
+  <div class="modal" id="modal">
+    <div class="modal-hd">
+      <div class="mlogo" id="mLogo"></div>
+      <div><h3 id="mName"></h3><div class="msub" id="mSub"></div></div>
+      <button class="modal-close" id="mClose">&times;</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<script>
+// ======================================================================
+// TEAM DATABASE
+// ======================================================================
+const T = {
+  spirit:{id:'spirit',name:'Team Spirit',short:'Spirit',rank:'HLTV #2',color:'#1eb35c',abbr:'TS',hex:['#1eb35c','#0a3d1e']},
+  furia:{id:'furia',name:'FURIA Esports',short:'FURIA',rank:'HLTV #7',color:'#1a1a1a',abbr:'FUR',hex:['#2d2d2d','#0a0a0a']},
+  betboom:{id:'betboom',name:'BetBoom Team',short:'BetBoom',rank:'HLTV #14',color:'#7b2fbe',abbr:'BB',hex:['#7b2fbe','#3d1368']},
+  z9:{id:'z9',name:'9z Team',short:'9z',rank:'HLTV #22',color:'#2979b8',abbr:'9Z',hex:['#2979b8','#0d2b45']},
+  vitality:{id:'vitality',name:'Team Vitality',short:'Vitality',rank:'HLTV #1',color:'#f7d414',abbr:'VIT',hex:['#f7d414','#3d3500']},
+  navi:{id:'navi',name:'Natus Vincere',short:'NAVI',rank:'HLTV #3',color:'#ffd700',abbr:'NAVI',hex:['#ffd700','#3d3300']},
+  mongolz:{id:'mongolz',name:'The MongolZ',short:'MongolZ',rank:'HLTV #6',color:'#2563eb',abbr:'MGZ',hex:['#2563eb','#0a1f4d']},
+  falcons:{id:'falcons',name:'Team Falcons',short:'Falcons',rank:'HLTV #4',color:'#16a34a',abbr:'FLC',hex:['#16a34a','#052e12']},
+  g2:{id:'g2',name:'G2 Esports',short:'G2',rank:'HLTV #8',color:'#dc2626',abbr:'G2',hex:['#dc2626','#3d0808']},
+  mouz:{id:'mouz',name:'MOUZ',short:'MOUZ',rank:'HLTV #5',color:'#e11d48',abbr:'MOUZ',hex:['#e11d48','#3d0818']},
+  aurora:{id:'aurora',name:'Aurora Gaming',short:'Aurora',rank:'HLTV #12',color:'#0ea5e9',abbr:'AUR',hex:['#0ea5e9','#052b3d']},
+  monte:{id:'monte',name:'Monte',short:'Monte',rank:'HLTV #30',color:'#fbbf24',abbr:'MTE',hex:['#fbbf24','#3d2c00']},
+  fut:{id:'fut',name:'FUT Esports',short:'FUT',rank:'HLTV #18',color:'#1e3a5f',abbr:'FUT',hex:['#1e3a5f','#0a1525']},
+  parivision:{id:'parivision',name:'PARIVISION',short:'PARI',rank:'HLTV #16',color:'#9333ea',abbr:'PV',hex:['#9333ea','#2d084d']},
+  b8:{id:'b8',name:'B8',short:'B8',rank:'HLTV #25',color:'#0891b2',abbr:'B8',hex:['#0891b2','#032830']},
+  legacy:{id:'legacy',name:'Legacy',short:'Legacy',rank:'HLTV #35',color:'#64748b',abbr:'LGC',hex:['#64748b','#1a1e25']}
+};
+
+// Rosters
+const ROSTERS = {
+  spirit:{p:[{n:'donk',r:'Danil Kryshkovets',p:'Entry / Star',f:'🇷🇺'},{n:'sh1ro',r:'Dmitry Sokolov',p:'AWPer',f:'🇷🇺'},{n:'zont1x',r:'Myroslav Plakhotia',p:'Rifler',f:'🇺🇦'},{n:'magixx',r:'Boris Vorobiev',p:'Veteran',f:'🇷🇺'},{n:'tN1R',r:'Andrey Tatarinovich',p:'Rifler',f:'🇷🇺'}],c:'hally (Sergey Shabanov)'},
+  furia:{p:[{n:'yuurih',r:'Yuri Santos',p:'Rifler',f:'🇧🇷'},{n:'KSCERATO',r:'Kaike Cerato',p:'Star',f:'🇧🇷'},{n:'FalleN',r:'Gabriel Toledo',p:'AWPer/IGL',f:'🇧🇷'},{n:'molodoy',r:'Vladislav Molodoy',p:'Rifler',f:'🇷🇺'},{n:'YEKINDAR',r:'Mareks Gaļinskis',p:'Entry',f:'🇱🇻'}],c:'sidde'},
+  betboom:{p:[{n:'nafany',r:'Vladislav Gorshkov',p:'IGL',f:'🇷🇺'},{n:'Boombl4',r:'Kirill Mikhailov',p:'Rifler',f:'🇷🇺'},{n:'s1ren',r:'Pavel Ogloblin',p:'Rifler',f:'🇷🇺'},{n:'Magnojez',r:'Kirill Rodnov',p:'Star',f:'🇷🇺'},{n:'KaiR0N-',r:'Alexander Anashkin',p:'Entry',f:'🇷🇺'}],c:'hooch'},
+  z9:{p:[{n:'max',r:'Maximiliano Gonzalez',p:'IGL',f:'🇦🇷'},{n:'dgt',r:'Franco Garcia',p:'Rifler',f:'🇦🇷'},{n:'meyern',r:'Ignacio Meyer',p:'Rifler',f:'🇦🇷'},{n:'luchov',r:'Luciano Herrera',p:'AWPer',f:'🇦🇷'},{n:'HUASOPEEK',r:'Matias Ibañez',p:'Entry',f:'🇦🇷'}],c:'tge'},
+  vitality:{p:[{n:'apEX',r:'Dan Madesclaire',p:'IGL',f:'🇫🇷'},{n:'ZywOo',r:'Mathieu Herbaut',p:'AWPer/Star',f:'🇫🇷'},{n:'flameZ',r:'Shahar Shushan',p:'Rifler',f:'🇮🇱'},{n:'mezii',r:'William Merriman',p:'Support',f:'🇬🇧'},{n:'ropz',r:'Robin Kool',p:'Lurker',f:'🇪🇪'}],c:'XTQZZZ'},
+  navi:{p:[{n:'Aleksib',r:'Aleksi Virolainen',p:'IGL',f:'🇫🇮'},{n:'b1t',r:'Valeriy Vakhovskiy',p:'Rifler',f:'🇺🇦'},{n:'iM',r:'Ivan Mihai',p:'Rifler',f:'🇷🇴'},{n:'w0nderful',r:'Igor Zhdanov',p:'AWPer',f:'🇺🇦'},{n:'makazze',r:'Makar Gavrilenko',p:'Entry',f:'🇺🇦'}],c:'B1ad3'},
+  mongolz:{p:[{n:'bLitz',r:'Byambasuren Garidmagnai',p:'IGL',f:'🇲🇳'},{n:'910',r:'Usukhbayar Banzragch',p:'AWPer',f:'🇲🇳'},{n:'Senzu',r:'Munkhbold Azbayar',p:'Rifler',f:'🇲🇳'},{n:'mzinho',r:'Ayush Batbold',p:'Entry',f:'🇲🇳'},{n:'cobrazera',r:'Yesuntumur Bat-Erdene',p:'Rifler',f:'🇲🇳'}],c:'maaRaa'},
+  falcons:{p:[{n:'NiKo',r:'Nikola Kovač',p:'Star',f:'🇧🇦'},{n:'kyousuke',r:'Kaito Suzuki',p:'AWPer',f:'🇯🇵'},{n:'kykxan',r:'Ruslan Sadykov',p:'Rifler',f:'🇷🇺'},{n:'TeSeS',r:'Alen Toprak',p:'Rifler',f:'🇹🇷'},{n:'karrigan',r:'Finn Andersen',p:'IGL',f:'🇩🇰'}],c:'zonic'},
+  g2:{p:[{n:'Snax',r:'Janusz Pogorzelski',p:'IGL',f:'🇵🇱'},{n:'huNter-',r:'Nemanja Kovač',p:'Rifler',f:'🇧🇦'},{n:'malbsMd',r:'Mario Samayoa',p:'Rifler',f:'🇬🇹'},{n:'HeavyGod',r:'Nikita Martynenko',p:'Entry',f:'🇺🇦'},{n:'m0NESY',r:'Ilya Osipov (Loan)',p:'AWPer',f:'🇷🇺'}],c:'TaZ'},
+  mouz:{p:[{n:'Brollan',r:'Ludvig Brolin',p:'IGL',f:'🇸🇪'},{n:'xertioN',r:'Dorian Berman',p:'Entry',f:'🇮🇱'},{n:'Jimpphat',r:'Jimi Salo',p:'Rifler',f:'🇫🇮'},{n:'Spinx',r:'Lotan Giladi',p:'Rifler',f:'🇮🇱'},{n:'torzsi',r:'Ádám Torzsás',p:'AWPer',f:'🇭🇺'}],c:'sycrone'},
+  aurora:{p:[{n:'MAJ3R',r:'Engin Küpeli',p:'IGL',f:'🇹🇷'},{n:'XANTARES',r:'İsmailcan Dörtkardeş',p:'Star',f:'🇹🇷'},{n:'woxic',r:'Özgür Eker',p:'AWPer',f:'🇹🇷'},{n:'Wicadia',r:'Ali Haydar Yalçın',p:'Rifler',f:'🇹🇷'},{n:'soulfly',r:'Caner Keser',p:'Rifler',f:'🇹🇷'}],c:'Fabre'},
+  monte:{p:[{n:'Bymas',r:'Aurimas Pipiras',p:'IGL',f:'🇱🇹'},{n:'afro',r:'Aurelijus Umbrasas',p:'AWPer',f:'🇱🇹'},{n:'Rainwaker',r:'Alex Petrov',p:'Rifler',f:'🇧🇬'},{n:'Gizmy',r:'Jack von Spreckelsen',p:'Entry',f:'🇩🇰'},{n:'AZUWU',r:'Oscar Bell',p:'Rifler',f:'🇬🇧'}],c:'kuben'},
+  fut:{p:[{n:'Calyx',r:'Buğra Arkın',p:'IGL',f:'🇹🇷'},{n:'Xyp9x',r:'Andreas Højsleth',p:'Support',f:'🇩🇰'},{n:'imoRR',r:'Ömer Karataş',p:'AWPer',f:'🇹🇷'},{n:'jottAAA',r:'Samet Köklü',p:'Rifler',f:'🇹🇷'},{n:'paz',r:'Ahmet Karahoca',p:'Entry',f:'🇹🇷'}],c:'hardstyle'},
+  parivision:{p:[{n:'Jame',r:'Dzhami Ali',p:'IGL/AWPer',f:'🇷🇺'},{n:'BELCHONOKK',r:'Andrey Yasinskiy',p:'Rifler',f:'🇷🇺'},{n:'nota',r:'Ivan Sarychev',p:'Rifler',f:'🇷🇺'},{n:'xiELO',r:'Arseniy Eliseev',p:'Entry',f:'🇷🇺'},{n:'zweih',r:'Maksim Gladkikh',p:'Support',f:'🇷🇺'}],c:'dastan'},
+  b8:{p:[{n:'npl',r:'Andrij Kukharskyi',p:'IGL',f:'🇺🇦'},{n:'cptkurtka023',r:'Arseniy Derevinskiy',p:'Rifler',f:'🇺🇦'},{n:'headtr1ck',r:'Danylo Valitov',p:'AWPer',f:'🇺🇦'},{n:'esenthial',r:'Dmytro Tsvir',p:'Entry',f:'🇺🇦'},{n:'OWNER',r:'Mykhailo Lymar',p:'Support',f:'🇺🇦'}],c:'starix'},
+  legacy:{p:[{n:'arT',r:'Andrei Piovezan',p:'IGL',f:'🇧🇷'},{n:'dumau',r:'Eduardo Wolkmer',p:'Rifler',f:'🇧🇷'},{n:'latto',r:'Bruno Rebellato',p:'AWPer',f:'🇧🇷'},{n:'saadzin',r:'Guilherme Pavan',p:'Support',f:'🇧🇷'},{n:'n1ssim',r:'Vinícius Pereira',p:'Rifler',f:'🇧🇷'}],c:'nak'}
+};
+
+// ======================================================================
+// SWISS STATE
+// ======================================================================
+// Locked match results from actual tournament (R1+R2)
+const LOCKED = [
+  // Round 1
+  {r:1, p:'1-0', a:'spirit', b:'navi', win:'spirit', sa:'2', sb:'0'},
+  {r:1, p:'1-0', a:'furia', b:'b8', win:'furia', sa:'2', sb:'0'},
+  {r:1, p:'1-0', a:'aurora', b:'monte', win:'aurora', sa:'2', sb:'0'},
+  {r:1, p:'1-0', a:'falcons', b:'g2', win:'falcons', sa:'2', sb:'1'},
+  {r:1, p:'1-0', a:'mouz', b:'legacy', win:'mouz', sa:'2', sb:'0'},
+  {r:1, p:'1-0', a:'vitality', b:'fut', win:'vitality', sa:'2', sb:'1'},
+  {r:1, p:'1-0', a:'betboom', b:'mongolz', win:'betboom', sa:'2', sb:'1'},
+  {r:1, p:'1-0', a:'z9', b:'parivision', win:'z9', sa:'2', sb:'1'},
+  // Round 2 - 1-0 pool
+  {r:2, p:'1-0', a:'furia', b:'mouz', win:'furia', sa:'2', sb:'1'},
+  {r:2, p:'1-0', a:'betboom', b:'falcons', win:'betboom', sa:'2', sb:'0'},
+  {r:2, p:'1-0', a:'spirit', b:'aurora', win:'spirit', sa:'2', sb:'1'},
+  {r:2, p:'1-0', a:'z9', b:'vitality', win:'z9', sa:'2', sb:'1'},
+  // Round 2 - 0-1 pool
+  {r:2, p:'0-1', a:'mongolz', b:'b8', win:'mongolz', sa:'2', sb:'0'},
+  {r:2, p:'0-1', a:'g2', b:'fut', win:'g2', sa:'2', sb:'0'},
+  {r:2, p:'0-1', a:'navi', b:'legacy', win:'navi', sa:'2', sb:'0'},
+  {r:2, p:'0-1', a:'monte', b:'parivision', win:'monte', sa:'2', sb:'0'},
+];
+
+// User picks: {'R3|spirit|z9': 'spirit', 'PO|spirit|navi': 'spirit', ...}
+// Key format: round|teamA|teamB  (sorted alphabetically by team id for Swiss, as-scheduled for PO)
+let userPicks = {};
+
+// Generated Swiss matches cache: {round: {pool: [{a,b,p,_key}]}}
+let generatedCache = {};
+
+// ======================================================================
+// SVG LOGO GENERATORS (same — no change)
+// ======================================================================
+function logoHTML(t, size) {
+  const s = size || 40;
+  const c1 = t.hex[0], c2 = t.hex[1];
+  return `<svg width="${s}" height="${s}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="g-${t.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="40" height="40" rx="8" fill="url(#g-${t.id})"/>
+    <rect width="40" height="40" rx="8" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <text x="20" y="25" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="800" font-size="${t.abbr.length > 3 ? '11' : '14'}">${t.abbr}</text>
+  </svg>`;
+}
+
+// ======================================================================
+// RECORD COMPUTATION
+// ======================================================================
+function getTeamRecord(teamId) {
+  let w = 0, l = 0;
+  // Locked matches
+  LOCKED.forEach(m => {
+    if (m.a === teamId) { if (m.win === teamId) w++; else l++; return; }
+    if (m.b === teamId) { if (m.win === teamId) w++; else l++; return; }
+  });
+  // User picks (Swiss matches only — keys starting with 'R')
+  Object.entries(userPicks).forEach(([key, winnerId]) => {
+    if (!key.startsWith('R')) return;
+    const parts = key.split('|');
+    const a = parts[1], b = parts[2];
+    if (a === teamId) { if (winnerId === teamId) w++; else l++; }
+    else if (b === teamId) { if (winnerId === teamId) w++; else l++; }
+  });
+  return {w, l};
+}
+
+function teamsByRecord(w, l) {
+  return Object.keys(T).filter(id => {
+    const r = getTeamRecord(id); return r.w === w && r.l === l;
+  });
+}
+
+function allPlayedPairs() {
+  const pairs = [];
+  LOCKED.forEach(m => pairs.push([m.a, m.b].sort().join('|')));
+  Object.keys(userPicks).forEach(k => {
+    if (k.startsWith('R')) { const p=k.split('|'); pairs.push([p[1],p[2]].sort().join('|')); }
+  });
+  return new Set(pairs);
+}
+
+function havePlayed(a, b) {
+  return allPlayedPairs().has([a,b].sort().join('|'));
+}
+
+// ======================================================================
+// SWISS MATCH GENERATION
+// ======================================================================
+function pairSwissTeams(teams, poolLabel, roundNum, forceRegen) {
+  // Sort by rank for seeding within pool
+  const sorted = [...teams].sort((a,b) => {
+    const ra = parseInt(T[a].rank.replace('HLTV #','')) || 99;
+    const rb = parseInt(T[b].rank.replace('HLTV #','')) || 99;
+    return ra - rb;
+  });
+
+  // Generate pairing key to check cache
+  const cacheKey = `${roundNum}|${poolLabel}|${sorted.join(',')}`;
+  if (!forceRegen && generatedCache[cacheKey]) return generatedCache[cacheKey];
+
+  const pairs = [];
+  const used = new Set();
+  for (const t1 of sorted) {
+    if (used.has(t1)) continue;
+    let paired = false;
+    for (const t2 of sorted) {
+      if (t1 === t2 || used.has(t2)) continue;
+      if (havePlayed(t1, t2)) continue;
+      const mk = `R${roundNum}|${t1}|${t2}`;
+      pairs.push({p:poolLabel, a:t1, b:t2, ra:'-', rb:'-', locked:false, _key:mk});
+      used.add(t1); used.add(t2);
+      paired = true; break;
+    }
+    if (!paired) {
+      // Fallback: pair with anyone available (rematch unavoidable)
+      for (const t2 of sorted) {
+        if (t1 === t2 || used.has(t2)) continue;
+        const mk = `R${roundNum}|${t1}|${t2}`;
+        pairs.push({p:poolLabel, a:t1, b:t2, ra:'-', rb:'-', locked:false, _key:mk});
+        used.add(t1); used.add(t2); break;
+      }
+    }
+  }
+  generatedCache[cacheKey] = pairs;
+  return pairs;
+}
+
+function poolAlreadyGenerated(roundNum, poolLabel) {
+  // Check if any userPicks exist for this round+pool
+  const prefix = `R${roundNum}|`;
+  return Object.keys(userPicks).some(k => {
+    if (!k.startsWith(prefix)) return false;
+    // We have picks for this round — check if the competing teams are in this pool
+    const parts = k.split('|');
+    const rA = getTeamRecord(parts[1]), rB = getTeamRecord(parts[2]);
+    // The pool is determined by the records of these teams
+    if (poolLabel === '2-0') return rA.w === 2 && rA.l === 0 && rB.w === 2 && rB.l === 0;
+    if (poolLabel === '1-1') return rA.w === 1 && rA.l === 1 && rB.w === 1 && rB.l === 1;
+    if (poolLabel === '0-2') return rA.w === 0 && rA.l === 2 && rB.w === 0 && rB.l === 2;
+    if (poolLabel === '2-1') return rA.w === 2 && rA.l === 1 && rB.w === 2 && rB.l === 1;
+    if (poolLabel === '1-2') return rA.w === 1 && rA.l === 2 && rB.w === 1 && rB.l === 2;
+    if (poolLabel === '2-2') return rA.w === 2 && rA.l === 2 && rB.w === 2 && rB.l === 2;
+    return false;
+  });
+}
+
+function getSwissRounds() {
+  const rounds = [];
+
+  // Round 1
+  rounds.push({label:'Round 1 · 初始对阵 (已确认)', matches:LOCKED.filter(m=>m.r===1).map(m=>({...m,_key:`R1|${m.a}|${m.b}`})), round:1});
+
+  // Round 2
+  const r2_10 = LOCKED.filter(m=>m.r===2&&m.p==='1-0').map(m=>({...m,_key:`R2|${m.a}|${m.b}`}));
+  const r2_01 = LOCKED.filter(m=>m.r===2&&m.p==='0-1').map(m=>({...m,_key:`R2|${m.a}|${m.b}`}));
+  rounds.push({label:'Round 2 · 1-0 组 (已确认)', matches:r2_10, round:2});
+  rounds.push({label:'Round 2 · 0-1 组 (已确认)', matches:r2_01, round:2});
+
+  // Round 3
+  const t20 = teamsByRecord(2,0);
+  const t11 = teamsByRecord(1,1);
+  const t02 = teamsByRecord(0,2);
+  if (t20.length >= 2) {
+    const matches = poolAlreadyGenerated(3,'2-0') ? recoverPoolMatches(3,'2-0',t20) : pairSwissTeams(t20,'2-0',3);
+    const allDecided = matches.every(m => userPicks[m._key]);
+    rounds.push({label:`Round 3 · 2-0 组${allDecided?' (已决定)':''} — 胜者晋级淘汰赛`, matches, round:3});
+  }
+  if (t11.length >= 2) {
+    const matches = poolAlreadyGenerated(3,'1-1') ? recoverPoolMatches(3,'1-1',t11) : pairSwissTeams(t11,'1-1',3);
+    const allDecided = matches.every(m => userPicks[m._key]);
+    rounds.push({label:`Round 3 · 1-1 组${allDecided?' (已决定)':''} — 点击预测`, matches, round:3});
+  }
+  if (t02.length >= 2) {
+    const matches = poolAlreadyGenerated(3,'0-2') ? recoverPoolMatches(3,'0-2',t02) : pairSwissTeams(t02,'0-2',3);
+    const allDecided = matches.every(m => userPicks[m._key]);
+    rounds.push({label:`Round 3 · 0-2 组${allDecided?' (已决定)':''} — 败者淘汰`, matches, round:3});
+  }
+
+  // Round 4 (only if R3 pools are decided)
+  const t30 = teamsByRecord(3,0);
+  const t03 = teamsByRecord(0,3);
+  if (t30.length > 0 || t03.length > 0) {
+    const t21 = teamsByRecord(2,1);
+    const t12 = teamsByRecord(1,2);
+    if (t21.length >= 2) {
+      const matches = poolAlreadyGenerated(4,'2-1') ? recoverPoolMatches(4,'2-1',t21) : pairSwissTeams(t21,'2-1',4);
+      rounds.push({label:'Round 4 · 2-1 组 — 胜者晋级淘汰赛', matches, round:4});
+    }
+    if (t12.length >= 2) {
+      const matches = poolAlreadyGenerated(4,'1-2') ? recoverPoolMatches(4,'1-2',t12) : pairSwissTeams(t12,'1-2',4);
+      rounds.push({label:'Round 4 · 1-2 组 — 败者淘汰', matches, round:4});
+    }
+  }
+
+  // Round 5 (only if R4 generated 3-1 and 1-3 teams)
+  const t31 = teamsByRecord(3,1);
+  const t13 = teamsByRecord(1,3);
+  if (t31.length > 0 || t13.length > 0) {
+    const t22 = teamsByRecord(2,2);
+    if (t22.length >= 2) {
+      const matches = poolAlreadyGenerated(5,'2-2') ? recoverPoolMatches(5,'2-2',t22) : pairSwissTeams(t22,'2-2',5);
+      rounds.push({label:'Round 5 · 2-2 组 — 最后机会，胜者晋级', matches, round:5});
+    }
+  }
+
+  return rounds;
+}
+
+function recoverPoolMatches(roundNum, poolLabel, teamIds) {
+  // Find existing user pick keys that match these teams
+  const prefix = `R${roundNum}|`;
+  const matches = [];
+  const matched = new Set();
+  Object.keys(userPicks).forEach(k => {
+    if (!k.startsWith(prefix)) return;
+    const parts = k.split('|');
+    const a = parts[1], b = parts[2];
+    if (teamIds.includes(a) && teamIds.includes(b) && !matched.has(a) && !matched.has(b)) {
+      matches.push({p:poolLabel, a, b, ra:'-', rb:'-', locked:false, _key:k});
+      matched.add(a); matched.add(b);
+    }
+  });
+  // If some teams don't have picks yet, generate remaining pairings
+  const remaining = teamIds.filter(id => !matched.has(id));
+  if (remaining.length >= 2) {
+    const newPairs = pairSwissTeams(remaining, poolLabel, roundNum, true);
+    matches.push(...newPairs);
+  }
+  return matches;
+}
+
+// ======================================================================
+// PLAYOFF GENERATION
+// ======================================================================
+function getPlayoffTeams() {
+  const allTeams = Object.keys(T).map(id => ({id, rec: getTeamRecord(id)}));
+  const qualified = allTeams.filter(t => t.rec.w >= 3).sort((a,b) => {
+    if (a.rec.w !== b.rec.w) return a.rec.w - b.rec.w;
+    return a.rec.l - b.rec.l;
+  }).reverse();
+  return qualified.slice(0, 8);
+}
+
+function generatePlayoffBracket() {
+  const teams = getPlayoffTeams();
+  if (teams.length < 8) return null;
+
+  // Seeds 1-8 based on record
+  const seeds = teams.map((t,i) => ({...t, seed: i+1}));
+
+  // Standard bracket: 1v8, 4v5, 2v7, 3v6
+  const bracket = {
+    qf: [
+      {a:seeds[0].id, b:seeds[7].id, seedA:1, seedB:8, label:'QF1'},
+      {a:seeds[3].id, b:seeds[4].id, seedA:4, seedB:5, label:'QF2'},
+      {a:seeds[1].id, b:seeds[6].id, seedA:2, seedB:7, label:'QF3'},
+      {a:seeds[2].id, b:seeds[5].id, seedA:3, seedB:6, label:'QF4'},
+    ],
+    sf: [
+      {label:'SF1', from:['QF1','QF2']},
+      {label:'SF2', from:['QF3','QF4']},
+    ],
+    gf: {label:'GF'}
+  };
+  return bracket;
+}
+
+// ======================================================================
+// RENDER
+// ======================================================================
+function logoImg(t, size) { return logoHTML(T[t], size); }
+
+function getMatchWinner(match) {
+  if (match.win) return match.win; // Locked match
+  return userPicks[match._key] || null;
+}
+
+function renderMatchCard(match) {
+  const tA = T[match.a], tB = T[match.b];
+  if (!tA || !tB) return '';
+
+  const mKey = match._key;
+  const winner = getMatchWinner(match);
+  const isDecided = winner !== null;
+  const locked = !!match.win;
+  const poolClass = (match.p||'').includes('2-0')||(match.p||'').includes('1-0') ? 'win' : ((match.p||'').includes('0-2')||(match.p||'').includes('0-1') ? 'low' : 'mid');
+  const aWin = winner === match.a;
+  const bWin = winner === match.b;
+
+  let scoreHTML = '';
+  if (locked) {
+    scoreHTML = `<div class="score win">${match.sa}</div><div class="vs-line">vs</div><div class="score loss">${match.sb}</div>`;
+  } else if (isDecided) {
+    scoreHTML = `<div class="score ${aWin?'win':'loss'}">${aWin?'W':'L'}</div><div class="vs-line">vs</div><div class="score ${bWin?'win':'loss'}">${bWin?'W':'L'}</div>`;
+  } else {
+    scoreHTML = `<div class="score pred">?</div><div class="vs-line">vs</div><div class="score pred">?</div>`;
+  }
+
+  return `<div class="match-card ${locked ? 'done' : (isDecided ? '' : 'pending')}">
+    <div class="pool-tag ${poolClass}">${match.p||'?'}</div>
+    ${teamSlotHTML(match.a, aWin, isDecided && !aWin, mKey, match.b)}
+    ${scoreHTML}
+    ${teamSlotHTML(match.b, bWin, isDecided && !bWin, mKey, match.a)}
+    ${(!locked && isDecided) ? `<div class="reset-btn" onclick="event.stopPropagation();resetPick('${mKey}')" title="撤销选择">↺</div>` : ''}
+  </div>`;
+}
+
+function teamSlotHTML(teamId, isWinner, isLoser, matchKey, otherTeam) {
+  const t = T[teamId];
+  if (!t) return '';
+  const cls = isWinner ? 'winner' : (isLoser ? 'loser' : '');
+  return `<div class="team-slot ${cls}" onclick="pickSwiss('${matchKey}','${teamId}')" title="点击选择 ${t.name} 获胜">
+    <div class="logo">${logoImg(teamId, 40)}</div>
+    <div class="info">
+      <div class="tname">${t.name}</div>
+      <div class="trank">${t.rank}</div>
+    </div>
+    <div class="pick-indicator">✓</div>
+  </div>`;
+}
+
+function renderSwiss() {
+  const rounds = getSwissRounds();
+  let html = '';
+  rounds.forEach(round => {
+    html += `<div class="round-panel">
+      <div class="round-label">${round.label} (${round.matches.length} 场)</div>
+      <div class="round-grid">`;
+    round.matches.forEach(m => { html += renderMatchCard(m); });
+    html += `</div></div>`;
+  });
+  document.getElementById('swissContainer').innerHTML = html;
+}
+
+function renderPlayoff() {
+  const bracket = generatePlayoffBracket();
+  const section = document.getElementById('playoffSection');
+  const container = document.getElementById('playoffContainer');
+
+  if (!bracket) { section.style.display = 'none'; return; }
+  section.style.display = 'block';
+
+  // Compute QF winners
+  const qfResults = {};
+  bracket.qf.forEach(q => {
+    const key = `PO|QF|${q.a}|${q.b}`;
+    qfResults[q.label] = userPicks[key] || null;
+  });
+
+  // Compute SF winners
+  const sfResults = {};
+  bracket.sf.forEach(s => {
+    const w1 = qfResults[s.from[0]], w2 = qfResults[s.from[1]];
+    if (w1 && w2) {
+      const key = `PO|SF|${w1}|${w2}`;
+      sfResults[s.label] = userPicks[key] || null;
+    }
+  });
+
+  // GF winner
+  const sf1w = sfResults['SF1'], sf2w = sfResults['SF2'];
+  let gfWinner = null;
+  if (sf1w && sf2w) {
+    gfWinner = userPicks[`PO|GF|${sf1w}|${sf2w}`] || null;
+  }
+
+  function brSlot(id, isWin, isLoss, seed) {
+    const t = T[id];
+    return `<div class="br-slot ${isWin?'winner':(isLoss?'loser':'')}" onclick="pickPlayoff('poRef','${id}')" title="${t?t.name:''}">
+      ${t ? `<div class="br-logo">${logoImg(id,36)}</div><div class="br-info"><div class="br-name">${t.name}</div>${seed?`<div class="br-seed">种子 #${seed}</div>`:''}</div>${isWin?'<span style="color:var(--gr);font-weight:700;font-size:.7rem;">✓</span>':''}` : '<div class="br-info"><div class="br-name" style="color:var(--dm);">待定</div></div>'}
+    </div>`;
+  }
+
+  // The user clicks on a slot in the playoff bracket — we use event delegation
+  let html = '';
+
+  // QF
+  html += `<div class="bracket-col" id="bracketQF"><div class="br-label">🏟 四分之一决赛</div>`;
+  bracket.qf.forEach(q => {
+    const w = qfResults[q.label];
+    const dec = w !== null;
+    html += `<div class="br-match ${dec?'decided':''}">
+      ${brSlot(q.a, w===q.a, dec&&w!==q.a, q.seedA)}
+      <div class="br-divider">vs</div>
+      ${brSlot(q.b, w===q.b, dec&&w!==q.b, q.seedB)}
+      <div class="br-pred">${dec ? T[w].name + ' 晋级' : '点击预测'}</div>
+    </div>`;
+  });
+  html += `</div><div class="bracket-divider">→</div>`;
+
+  // SF
+  html += `<div class="bracket-col" id="bracketSF"><div class="br-label">🏟 半决赛</div>`;
+  bracket.sf.forEach(s => {
+    const w = sfResults[s.label];
+    const q1w = qfResults[s.from[0]], q2w = qfResults[s.from[1]];
+    const ready = q1w && q2w;
+    html += `<div class="br-match ${w?'decided':''}">
+      ${ready ? brSlot(q1w, w===q1w, w&&w!==q2w) : brSlot(null,false,false)}
+      <div class="br-divider">vs</div>
+      ${ready ? brSlot(q2w, w===q2w, w&&w!==q1w) : brSlot(null,false,false)}
+      <div class="br-pred">${w ? T[w].name + ' 晋级' : (ready ? '点击预测' : '等待 QF 结果')}</div>
+    </div>`;
+  });
+  html += `</div><div class="bracket-divider">→</div>`;
+
+  // GF
+  html += `<div class="bracket-col br-final" id="bracketGF"><div class="br-label">🏆 总决赛 (BO5)</div>`;
+  const gfReady = sf1w && sf2w;
+  html += `<div class="br-match ${gfWinner?'decided':''}">
+    ${gfReady ? brSlot(sf1w, gfWinner===sf1w, gfWinner&&gfWinner!==sf2w) : brSlot(null,false,false)}
+    <div class="br-divider">vs</div>
+    ${gfReady ? brSlot(sf2w, gfWinner===sf2w, gfWinner&&gfWinner!==sf1w) : brSlot(null,false,false)}
+    <div class="br-pred">${gfWinner ? '🏆 '+T[gfWinner].name+' 夺冠！' : (gfReady ? '点击预测冠军' : '等待 SF 结果')}</div>
+  </div>`;
+  html += `</div>`;
+
+  container.innerHTML = html;
+
+  // Bind playoff click handlers — use a custom approach with data attributes
+  bindPlayoffClicks(bracket);
+}
+
+function bindPlayoffClicks(bracket) {
+  // Find all br-slot elements and attach onclick through the container
+  const container = document.getElementById('playoffContainer');
+  if (!container) return;
+
+  // Build a map of slot element → {key, teamId}
+  const slotMap = new Map();
+
+  // QF slots
+  bracket.qf.forEach(q => {
+    const key = `PO|QF|${q.a}|${q.b}`;
+    slotMap.set(q.a + '|qf', {key, teamId: q.a});
+    slotMap.set(q.b + '|qf', {key, teamId: q.b});
+  });
+
+  // Rebuild the HTML with proper click handlers using data attributes
+  // We'll use event delegation on the container
+  container.querySelectorAll('.br-slot').forEach(slot => {
+    slot.addEventListener('click', function(e) {
+      e.stopPropagation();
+      // Find the team by looking at the slot content
+      const nameEl = this.querySelector('.br-name');
+      if (!nameEl) return;
+      const teamName = nameEl.textContent.trim();
+      // Find team ID by name
+      let teamId = null;
+      for (const [id, t] of Object.entries(T)) {
+        if (t.name === teamName) { teamId = id; break; }
+      }
+      if (!teamId) return;
+
+      // Find which bracket match this slot belongs to
+      const matchEl = this.closest('.br-match');
+      const colEl = this.closest('.bracket-col');
+      const slotIdx = Array.from(matchEl.querySelectorAll('.br-slot')).indexOf(this);
+
+      if (colEl.id === 'bracketQF') {
+        const qfIdx = Array.from(colEl.querySelectorAll('.br-match')).indexOf(matchEl);
+        if (qfIdx >= 0 && qfIdx < bracket.qf.length) {
+          const q = bracket.qf[qfIdx];
+          const key = `PO|QF|${q.a}|${q.b}`;
+          pickPlayoff(key, teamId);
+        }
+      } else if (colEl.id === 'bracketSF') {
+        const sfIdx = Array.from(colEl.querySelectorAll('.br-match')).indexOf(matchEl);
+        if (sfIdx >= 0 && sfIdx < bracket.sf.length) {
+          const s = bracket.sf[sfIdx];
+          const w1 = userPicks[`PO|QF|${bracket.qf.find(q=>q.label===s.from[0]).a}|${bracket.qf.find(q=>q.label===s.from[0]).b}`];
+          const w2 = userPicks[`PO|QF|${bracket.qf.find(q=>q.label===s.from[1]).a}|${bracket.qf.find(q=>q.label===s.from[1]).b}`];
+          if (w1 && w2 && (teamId === w1 || teamId === w2)) {
+            const key = `PO|SF|${w1}|${w2}`;
+            pickPlayoff(key, teamId);
+          }
+        }
+      } else if (colEl.id === 'bracketGF') {
+        const sf1w = userPicks[`PO|SF|${getSFWinner(bracket,'SF1')}`];
+        const sf2w = userPicks[`PO|SF|${getSFWinner(bracket,'SF2')}`];
+        // Find SF winners by checking all SF userPicks
+        const allSFWinners = Object.entries(userPicks)
+          .filter(([k]) => k.startsWith('PO|SF|'))
+          .map(([,v]) => v);
+        const sf1Winner = findSFWinner(bracket, 'SF1');
+        const sf2Winner = findSFWinner(bracket, 'SF2');
+        if (sf1Winner && sf2Winner && (teamId === sf1Winner || teamId === sf2Winner)) {
+          const key = `PO|GF|${sf1Winner}|${sf2Winner}`;
+          pickPlayoff(key, teamId);
+        }
+      }
+    });
+  });
+}
+
+function findSFWinner(bracket, sfLabel) {
+  const s = bracket.sf.find(s => s.label === sfLabel);
+  if (!s) return null;
+  const q1 = bracket.qf.find(q => q.label === s.from[0]);
+  const q2 = bracket.qf.find(q => q.label === s.from[1]);
+  const w1 = userPicks[`PO|QF|${q1.a}|${q1.b}`];
+  const w2 = userPicks[`PO|QF|${q2.a}|${q2.b}`];
+  if (!w1 || !w2) return null;
+  return userPicks[`PO|SF|${w1}|${w2}`] || null;
+}
+
+function getSFWinner(bracket, sfLabel) {
+  const s = bracket.sf.find(s=>s.label===sfLabel);
+  if(!s) return null;
+  const q1=bracket.qf.find(q=>q.label===s.from[0]), q2=bracket.qf.find(q=>q.label===s.from[1]);
+  const w1=userPicks[`PO|QF|${q1.a}|${q1.b}`], w2=userPicks[`PO|QF|${q2.a}|${q2.b}`];
+  return (w1&&w2) ? userPicks[`PO|SF|${w1}|${w2}`] : null;
+}
+
+function renderRecords() {
+  const records = {};
+  Object.keys(T).forEach(id => {
+    const r = getTeamRecord(id);
+    const key = `${r.w}-${r.l}`;
+    if (!records[key]) records[key] = [];
+    records[key].push(id);
+  });
+
+  const order = ['3-0','2-0','2-1','1-1','1-2','0-2','0-3'];
+  let html = '';
+  order.forEach(key => {
+    if (records[key]) {
+      const cls = key === '3-0' ? 'gr' : (key === '0-3' ? 'rd' : 'og');
+      const badges = records[key].map(id => {
+        const t = T[id];
+        return `<span style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin-right:8px;" onclick="openTeam('${id}')" title="点击查看阵容">
+          ${logoImg(id, 20)}
+          <span style="font-size:.75rem;font-weight:600;">${t.short}</span>
+        </span>`;
+      }).join('');
+      html += `<div class="rec-chip"><span class="rc ${cls}"></span> <b>${key}</b> ${badges}</div>`;
+    }
+  });
+  document.getElementById('recordSummary').innerHTML = html;
+}
+
+function renderAll() {
+  renderRecords();
+  renderSwiss();
+  renderPlayoff();
+}
+
+// ======================================================================
+// INTERACTIONS
+// ======================================================================
+function pickSwiss(matchKey, teamId) {
+  if (userPicks[matchKey] === teamId) {
+    delete userPicks[matchKey];
+    // Invalidate cache to allow regeneration
+    generatedCache = {};
+  } else {
+    userPicks[matchKey] = teamId;
+  }
+  renderAll();
+}
+
+function resetPick(matchKey) {
+  delete userPicks[matchKey];
+  generatedCache = {};
+  // Also clear dependent playoff picks if this Swiss result affects qualification
+  clearPlayoffPicks();
+  renderAll();
+}
+
+function clearPlayoffPicks() {
+  Object.keys(userPicks).forEach(k => {
+    if (k.startsWith('PO|')) delete userPicks[k];
+  });
+}
+
+function pickPlayoff(matchKey, teamId) {
+  // Clear downstream picks
+  const bracket = generatePlayoffBracket();
+  if (matchKey.startsWith('PO|QF')) {
+    // Clear SF and GF
+    Object.keys(userPicks).forEach(k => {
+      if (k.startsWith('PO|SF') || k.startsWith('PO|GF')) delete userPicks[k];
+    });
+  } else if (matchKey.startsWith('PO|SF')) {
+    Object.keys(userPicks).forEach(k => {
+      if (k.startsWith('PO|GF')) delete userPicks[k];
+    });
+  }
+
+  if (userPicks[matchKey] === teamId) {
+    delete userPicks[matchKey];
+  } else {
+    userPicks[matchKey] = teamId;
+  }
+  renderAll();
+}
+
+function resetAll() {
+  userPicks = {};
+  generatedCache = {};
+  renderAll();
+}
+
+function autoFillActual() { renderAll(); }
+
+// ======================================================================
+// TEAM MODAL
+// ======================================================================
+function openTeam(id) {
+  const t = T[id]; const r = ROSTERS[id];
+  if (!t || !r) return;
+  document.getElementById('mLogo').style.background = `linear-gradient(135deg,${t.hex[0]},${t.hex[1]})`;
+  document.getElementById('mLogo').textContent = t.abbr;
+  document.getElementById('mName').textContent = t.name;
+  document.getElementById('mSub').textContent = `${t.rank} · Stage 3 Record: ${getTeamRecord(id).w}-${getTeamRecord(id).l}`;
+
+  const pHtml = r.p.map(p => `
+    <div class="player-row">
+      <span class="player-flag">${p.f}</span>
+      <span class="player-pos">${p.p}</span>
+      <span class="player-nick">${p.n}</span>
+      <span class="player-name">${p.r}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('mBody').innerHTML = pHtml + (r.c ? `<div class="coach-row">👔 教练：${r.c}</div>` : '');
+  document.getElementById('modalOv').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+document.getElementById('mClose').onclick = () => {
+  document.getElementById('modalOv').classList.remove('show');
+  document.body.style.overflow = '';
+};
+document.getElementById('modalOv').onclick = (e) => {
+  if(e.target===document.getElementById('modalOv')){
+    document.getElementById('modalOv').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+};
+document.onkeydown = (e) => { if(e.key==='Escape'){
+  document.getElementById('modalOv').classList.remove('show');
+  document.body.style.overflow = '';
+}};
+
+// ===== INIT =====
+renderAll();
+</script>
+</body>
+</html>
